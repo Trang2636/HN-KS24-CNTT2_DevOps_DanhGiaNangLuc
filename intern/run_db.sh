@@ -1,14 +1,14 @@
 #!/bin/sh
 set -e
 
-docker rm -f db-thu >/dev/null 2>&1 || true
+docker rm -f pg-khuyen-mai >/dev/null 2>&1 || true
 
 docker run -d \
-  --name db-thu \
+  --name pg-khuyen-mai \
   --restart unless-stopped \
   -e POSTGRES_DB=khuyenmai \
   -e POSTGRES_USER=km \
   -e POSTGRES_PASSWORD=km2026 \
-  -p 5433:5432 \
-  -v pgdata-thu:/var/lib/postgresql/data \
+  -p 5434:5432 \
+  -v pgdata-km:/var/lib/postgresql/data \
   postgres:16-alpine

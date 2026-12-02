@@ -3,11 +3,11 @@
 # Script phải chạy được nhiều lần liên tiếp mà không lỗi.
 set -e
 
-docker rm -f web-tinh >/dev/null 2>&1 || true
+docker rm -f trang-gioi-thieu >/dev/null 2>&1 || true
 
 docker run -d \
-  --name web-tinh \
+  --name trang-gioi-thieu \
   --restart unless-stopped \
-  -p 8081:80 \
+  -p 8082:80 \
   -v "$(pwd)/intern/site:/usr/share/nginx/html:ro" \
   nginx:1.27-alpine
